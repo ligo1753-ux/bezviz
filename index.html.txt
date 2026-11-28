@@ -1,0 +1,57 @@
+.<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Безвизовые страны для россиян</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Безвизовые страны для россиян</h1>
+    <p>Индивидуальный проект по географии, 10 класс</p>
+  </header>
+
+  <div class="filters">
+    <button onclick="filter('all')">Все</button>
+    <button onclick="filter('asia')">Азия</button>
+    <button onclick="filter('europe')">Европа</button>
+    <button onclick="filter('america')">Америка</button>
+  </div>
+
+  <div class="cards" id="cards">
+    <div class="card" data-region="asia">
+      <h2>Таиланд</h2>
+      <p>Безвиз до 60 дней. Прямые рейсы из Москвы.</p>
+    </div>
+    <div class="card" data-region="europe">
+      <h2>Сербия</h2>
+      <p>Безвиз до 30 дней. Прямые рейсы.</p>
+    </div>
+    <div class="card" data-region="america">
+      <h2>Бразилия</h2>
+      <p>Безвиз до 90 дней. Пересадка в Стамбуле или Дубае.</p>
+    </div>
+    <div class="card" data-region="asia">
+      <h2>Вьетнам</h2>
+      <p>Безвиз до 45 дней. Прямые рейсы.</p>
+    </div>
+    <div class="card" data-region="europe">
+      <h2>Черногория</h2>
+      <p>Безвиз до 30 дней (до ноября 2026). Прямые рейсы.</p>
+    </div>
+  </div>
+
+  <script>
+    function filter(region) {
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        if (region === 'all' || card.dataset.region === region) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
